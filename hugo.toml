@@ -1,0 +1,124 @@
+baseURL = 'https://awaywithreligion.com/'
+locale = 'en-ie'
+title = 'Away With Religion'
+theme = 'hugo-PaperMod'
+
+enableRobotsTXT = true
+# Don't advertise the generator/version (information disclosure).
+disableHugoGeneratorInject = true
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+
+# JSON on the home page powers the client-side search (/search/).
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+# ---------------------------------------------------------------------------
+# Security & privacy
+# ---------------------------------------------------------------------------
+[markup.goldmark.renderer]
+  # Never pass raw HTML from Markdown through to the page (prevents script injection via content).
+  unsafe = false
+
+[security]
+  enableInlineShortcodes = false
+  [security.exec]
+    # This site needs no external programs at build time.
+    allow = ['none']
+  [security.funcs]
+    getenv = ['^HUGO_']
+  [security.http]
+    # The build never fetches remote resources.
+    urls = ['none']
+    methods = ['none']
+
+[privacy]
+  [privacy.disqus]
+    disable = true
+  [privacy.googleAnalytics]
+    disable = true
+    respectDoNotTrack = true
+  [privacy.instagram]
+    disable = true
+  [privacy.vimeo]
+    enableDNT = true
+  [privacy.x]
+    enableDNT = true
+  [privacy.youtube]
+    privacyEnhanced = true
+
+# ---------------------------------------------------------------------------
+# Menu
+# ---------------------------------------------------------------------------
+[[menu.main]]
+  identifier = 'posts'
+  name = 'Posts'
+  url = '/posts/'
+  weight = 10
+[[menu.main]]
+  identifier = 'categories'
+  name = 'Categories'
+  url = '/categories/'
+  weight = 20
+[[menu.main]]
+  identifier = 'tags'
+  name = 'Tags'
+  url = '/tags/'
+  weight = 30
+[[menu.main]]
+  identifier = 'archives'
+  name = 'Archives'
+  url = '/archives/'
+  weight = 40
+[[menu.main]]
+  identifier = 'search'
+  name = 'Search'
+  url = '/search/'
+  weight = 50
+
+# ---------------------------------------------------------------------------
+# Theme (PaperMod) parameters
+# ---------------------------------------------------------------------------
+[params]
+  description = 'Essays on religion, history, media and critical thinking.'
+  defaultTheme = 'auto'
+  disableThemeToggle = false
+
+  ShowReadingTime = true
+  ShowWordCount = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowToc = true
+  TocOpen = false
+  ShowShareButtons = false
+  ShowCodeCopyButtons = false
+  ShowRssButtonInSectionTermList = true
+  ShowFullTextinRSS = false
+  hideAuthor = true
+
+  [params.homeInfoParams]
+    Title = 'Away With Religion'
+    Content = 'Essays on religion, history, media and critical thinking: questioning received narratives.'
+
+  [params.assets]
+    favicon = 'favicon.svg'
+    favicon16x16 = 'favicon-16x16.png'
+    favicon32x32 = 'favicon-32x32.png'
+    apple_touch_icon = 'apple-touch-icon.png'
+    safari_pinned_tab = 'favicon.svg'
+    theme_color = '#1d1e20'
+    msapplication_TileColor = '#1d1e20'
+
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.4
+    minMatchCharLength = 2
+    keys = ['title', 'permalink', 'summary', 'content']

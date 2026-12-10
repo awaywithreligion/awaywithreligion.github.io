@@ -1,0 +1,13 @@
+# Content-Security-Policy hash allowlist for PaperMod's inline <script> and <noscript><style> blocks.
+# Rendered by layouts/baseof.html. scripts/check_csp.py fails the build if any inline block in
+# public/ is not listed here (e.g. after a theme or Hugo update) and prints the hashes to add.
+scriptHashes = [
+  'sha256-BpEdBCM/4BJbN8LWEqCQKlp9VGzetdD0UbdMayNyD28=', # head: apply saved/auto light-dark theme
+  'sha256-ekQ+imY3vRiEV9D1tHD8HvGbJkRth7kthGQbOtJBqnM=', # footer: menu scroll position
+  'sha256-Z0kPHJ5PTO4INmfk85mIP1XRJaJaa2pbsGMbDN4ZKhc=', # footer: scroll-to-top button
+  'sha256-/cFFbEHjTjpj7DLefsC+h1yhrxRRebLCB86XtBuCtvw=', # footer: theme toggle click
+]
+styleHashes = [
+  'sha256-TzlBu+Yp5QndAbgUwjajid8QyFloMLEZVV3SLr0syao=', # noscript: hide JS-only buttons
+  'sha256-4lSPda7DLXDMKXSncDDM10aqjtFYu/eJV0Q2f8VHYNw=', # noscript: dark colours without JS
+]

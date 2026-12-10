@@ -1,0 +1,77 @@
+/* Away With Religion: small layer on top of PaperMod. System fonts only. */
+
+:root {
+    --main-width: 680px;          /* ~65–70 characters per line at the body size below */
+    --awr-accent: #9a3412;        /* deep rust; >7:1 contrast on white */
+    --awr-accent-soft: rgba(154, 52, 18, 0.12);
+}
+
+:root[data-theme="dark"] {
+    --awr-accent: #f4a47c;        /* warm peach; >8:1 contrast on the dark background */
+    --awr-accent-soft: rgba(244, 164, 124, 0.14);
+}
+
+/* Readable article body */
+.post-content {
+    font-size: 1.125rem;
+    line-height: 1.75;
+}
+
+.post-content li + li {
+    margin-top: 0.35em;
+}
+
+/* Accent: links, quotes, headings inside articles */
+.post-content a {
+    color: var(--awr-accent);
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.post-content a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.post-content blockquote {
+    border-inline-start: 3px solid var(--awr-accent);
+    background: var(--awr-accent-soft);
+    padding: 0.6em 1em;
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.post-content h2,
+.post-content h3 {
+    color: var(--awr-accent);
+}
+
+/* Home intro: compact block with an accent rule instead of PaperMod's tall hero */
+.home-info.first-entry {
+    min-height: 0;
+    margin: calc(var(--gap) * 1.5) 0 calc(var(--gap) * 1.5);
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-inline-start: 4px solid var(--awr-accent);
+}
+
+.home-info .entry-content {
+    font-size: 1.05rem;
+}
+
+/* Category / tag chips */
+.post-tags a:hover,
+.terms-tags a:hover {
+    border-color: var(--awr-accent);
+    color: var(--awr-accent);
+}
+
+.logo a::before {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-inline-end: 0.45em;
+    border-radius: 2px;
+    background: var(--awr-accent);
+    vertical-align: 0.08em;
+}

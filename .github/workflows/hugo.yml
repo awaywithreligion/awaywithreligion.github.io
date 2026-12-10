@@ -1,0 +1,81 @@
+# Build the Hugo site and deploy it to GitHub Pages.
+# Security notes:
+#  - Least privilege: no default token permissions; each job gets only what it needs.
+#  - Every third-party action is pinned to a full commit SHA (tag in the comment).
+#  - The Hugo binary is verified against the official release checksums before use.
+#  - Pull requests (e.g. Dependabot) build and run checks, but never deploy.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.172.0
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - name: Check out source (with theme submodule)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install Hugo ${{ env.HUGO_VERSION }} (checksum-verified)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          tarball="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$tarball" "$base/$tarball"
+          curl -fsSL --proto '=https' --tlsv1.2 -o checksums.txt "$base/hugo_${HUGO_VERSION}_checksums.txt"
+          grep " ${tarball}\$" checksums.txt | sha256sum --check --strict -
+          mkdir -p hugo-bin && tar -xzf "$tarball" -C hugo-bin hugo
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+
+      - name: Build
+        env:
+          HUGO_ENVIRONMENT: production
+          TZ: UTC
+        run: |
+          hugo version
+          hugo --gc --minify --panicOnWarning
+
+      - name: Check Content-Security-Policy and external resources
+        run: python3 -I scripts/check_csp.py public
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
